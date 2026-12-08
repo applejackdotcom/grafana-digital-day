@@ -1,0 +1,392 @@
+{
+  "uid": "digital-day",
+  "title": "Digital Day",
+  "tags": [
+    "mis233",
+    "digital-day"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "boun-digitalday-panel",
+      "title": "Digital Day: average week",
+      "datasource": {
+        "type": "boun-digitalday-datasource",
+        "uid": "digitalday"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "boun-digitalday-datasource",
+            "uid": "digitalday"
+          },
+          "sources": [],
+          "category": "",
+          "agg": "hour",
+          "format": "long"
+        }
+      ],
+      "options": {
+        "authors": "Deniz Karasakal & Tuna Taçkın",
+        "mode": "week",
+        "layer": "combined",
+        "color": "blue",
+        "showSchedule": true,
+        "showWeather": true,
+        "showMood": true,
+        "showInsights": true,
+        "aiProvider": "offline",
+        "aiModel": "claude-opus-5-5",
+        "language": "en",
+        "liveEnabled": true,
+        "liveUrl": "ws://localhost:8090/live"
+      }
+    },
+    {
+      "id": 2,
+      "type": "boun-digitalday-panel",
+      "title": "Day by day (screen time)",
+      "datasource": {
+        "type": "boun-digitalday-datasource",
+        "uid": "digitalday"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 14,
+        "h": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "boun-digitalday-datasource",
+            "uid": "digitalday"
+          },
+          "sources": [],
+          "category": "",
+          "agg": "hour",
+          "format": "long"
+        }
+      ],
+      "options": {
+        "authors": "Deniz Karasakal & Tuna Taçkın",
+        "mode": "days",
+        "layer": "screen",
+        "color": "blue",
+        "showSchedule": true,
+        "showWeather": true,
+        "showMood": true,
+        "showInsights": false,
+        "aiProvider": "offline",
+        "aiModel": "claude-opus-5-5",
+        "language": "en",
+        "liveEnabled": true,
+        "liveUrl": "ws://localhost:8090/live"
+      }
+    },
+    {
+      "id": 3,
+      "type": "piechart",
+      "title": "Screen time per app",
+      "datasource": {
+        "type": "boun-digitalday-datasource",
+        "uid": "digitalday"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 14,
+        "w": 10,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "boun-digitalday-datasource",
+            "uid": "digitalday"
+          },
+          "sources": [
+            "screen"
+          ],
+          "category": "",
+          "agg": "hour",
+          "format": "summary"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "pieType": "donut",
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value"
+          ]
+        },
+        "displayLabels": [
+          "name"
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "m"
+        },
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "source": true,
+              "unit": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "AI usage in range",
+      "datasource": {
+        "type": "boun-digitalday-datasource",
+        "uid": "digitalday"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 22,
+        "w": 10,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "boun-digitalday-datasource",
+            "uid": "digitalday"
+          },
+          "sources": [
+            "ai",
+            "ai_tokens"
+          ],
+          "category": "",
+          "agg": "hour",
+          "format": "summary"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "unit": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Daily screen time per app",
+      "datasource": {
+        "type": "boun-digitalday-datasource",
+        "uid": "digitalday"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "boun-digitalday-datasource",
+            "uid": "digitalday"
+          },
+          "sources": [
+            "screen"
+          ],
+          "category": "",
+          "agg": "day",
+          "format": "timeseries"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "m",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Weather (Boğaziçi)",
+      "datasource": {
+        "type": "boun-digitalday-datasource",
+        "uid": "digitalday"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 30,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "boun-digitalday-datasource",
+            "uid": "digitalday"
+          },
+          "sources": [
+            "weather"
+          ],
+          "category": "temperature,precipitation",
+          "agg": "day",
+          "format": "timeseries"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "precipitation"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "bars"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "light-blue"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "GitHub & AI prompts per day",
+      "datasource": {
+        "type": "boun-digitalday-datasource",
+        "uid": "digitalday"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "boun-digitalday-datasource",
+            "uid": "digitalday"
+          },
+          "sources": [
+            "github",
+            "ai"
+          ],
+          "category": "",
+          "agg": "day",
+          "format": "timeseries"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

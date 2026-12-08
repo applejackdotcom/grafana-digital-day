@@ -1,0 +1,12 @@
+{
+  "github_user": "YOUR_GITHUB_USERNAME",
+  "days": 60,
+  "timezone": "Europe/Istanbul",
+  "latitude": 41.0839,
+  "longitude": 29.0509,
+  "activitywatch_url": "http://localhost:5600",
+  "claude_projects_dir": "~/.claude/projects",
+  "chatgpt_export": null,
+  "mood_csv": null,
+  "mood_map": {}
+}

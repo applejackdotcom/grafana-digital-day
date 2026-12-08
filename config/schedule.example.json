@@ -1,0 +1,14 @@
+{
+  "timezone": "Europe/Istanbul",
+  "semester_start": "2026-09-21",
+  "semester_end": "2027-01-02",
+  "holidays": ["2026-10-29"],
+  "classes": [
+    {"code": "MIS 233", "day": "Tue", "start": "10:00", "end": "11:50"},
+    {"code": "MIS 233", "day": "Thu", "start": "13:00", "end": "13:50"},
+    {"code": "AD 213", "day": "Wed", "start": "10:00", "end": "11:50"},
+    {"code": "AD 213", "day": "Fri", "start": "11:00", "end": "11:50"},
+    {"code": "FILM 429", "day": "Wed", "start": "13:00", "end": "15:50"},
+    {"code": "TK 221", "day": "Mon", "start": "14:00", "end": "15:50"}
+  ]
+}

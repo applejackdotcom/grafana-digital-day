@@ -1,0 +1,13 @@
+# personal data never goes to git: only the synthetic sample is committed
+data/*.csv
+!data/sample_events.csv
+config/config.json
+config/schedule.json
+.grafana-local/
+node_modules/
+dist/
+coverage/
+__pycache__/
+*.pyc
+.DS_Store
+.eslintcache

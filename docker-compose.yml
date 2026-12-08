@@ -1,0 +1,42 @@
+# Digital Day: Grafana + both plugins + the data API, in one command.
+#   1. build the plugins once:   (cd boun-digitalday-panel && npm run build) && (cd boun-digitalday-datasource && npm run build)
+#   2. docker compose up
+#   3. open http://localhost:3000  (dashboard "Digital Day")
+services:
+  api:
+    image: python:3.12-alpine
+    container_name: digitalday-api
+    working_dir: /app
+    command: python3 server/server.py --port 8090
+    environment:
+      DD_EVENTS_CSV: /app/data/events.csv
+      # live "what is in front now" from ActivityWatch on the host; DD_DEMO_LIVE=1 simulates it
+      AW_URL: http://host.docker.internal:5600
+      DD_DEMO_LIVE: ${DD_DEMO_LIVE:-1}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./server:/app/server:ro
+      - ./data:/app/data:ro
+    ports:
+      - 8090:8090
+
+  grafana:
+    image: grafana/grafana:${GRAFANA_VERSION:-13.2.4}
+    container_name: digitalday-grafana
+    depends_on:
+      - api
+    ports:
+      - 3000:3000
+    environment:
+      DD_API_URL: http://api:8090   # used by provisioning/datasources/digitalday.yml
+      DD_DASHBOARDS_PATH: /etc/grafana/provisioning/dashboards
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: boun-digitalday-panel,boun-digitalday-datasource
+      # convenient for a local demo; do not use these two on a public server
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/digital-day.json
+    volumes:
+      - ./boun-digitalday-panel/dist:/var/lib/grafana/plugins/boun-digitalday-panel
+      - ./boun-digitalday-datasource/dist:/var/lib/grafana/plugins/boun-digitalday-datasource
+      - ./provisioning:/etc/grafana/provisioning

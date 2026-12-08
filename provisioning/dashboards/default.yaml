@@ -1,0 +1,9 @@
+apiVersion: 1
+
+providers:
+  - name: digital-day
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: ${DD_DASHBOARDS_PATH}

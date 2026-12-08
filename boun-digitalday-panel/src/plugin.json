@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Digital Day",
+  "id": "boun-digitalday-panel",
+  "info": {
+    "keywords": [
+      "panel",
+      "heatmap",
+      "screen time",
+      "habit tracker",
+      "ai"
+    ],
+    "description": "Your digital day on a weekday x hour grid: screen time, GitHub, AI usage, classes, weather and mood, with statistics and grounded AI summaries. MIS 233 final project by Deniz Karasakal & Tuna Taçkın.",
+    "author": {
+      "name": "Deniz Karasakal & Tuna Taçkın (Boğaziçi University)"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

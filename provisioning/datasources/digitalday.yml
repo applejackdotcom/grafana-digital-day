@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  - name: Digital Day
+    uid: digitalday
+    type: boun-digitalday-datasource
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      apiUrl: ${DD_API_URL}

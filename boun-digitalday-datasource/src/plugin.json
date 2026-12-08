@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Digital Day",
+  "id": "boun-digitalday-datasource",
+  "metrics": true,
+  "info": {
+    "description": "Personal digital-time data (screen time, GitHub, AI usage, class schedule, weather, mood) bucketed by hour. MIS 233 final project by Deniz Karasakal & Tuna Taçkın.",
+    "author": {
+      "name": "Deniz Karasakal & Tuna Taçkın (Boğaziçi University)"
+    },
+    "keywords": [
+      "datasource",
+      "screen time",
+      "habit tracker",
+      "weather"
+    ],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  },
+  "routes": [
+    {
+      "path": "dd",
+      "url": "{{ .JsonData.apiUrl }}"
+    }
+  ]
+}
