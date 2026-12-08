@@ -36,14 +36,9 @@ kararınızı gerektiriyor. Sırayla gidin. ⭐ işaretli olanlar zorunlu teslim
   girip **Save** deyin. Anahtar sadece sizin tarayıcınızda saklanır, dashboard'a kaydedilmez.
 - Anahtar yoksa **Summarize** butonu yine çalışır (çevrimdışı özet).
 
-## 5. GitHub ⭐ bonus (+1)
-```bash
-git init && git add . && git commit -m "Digital Day: Grafana panel + data source"
-gh repo create grafana-digital-day --public --source=. --push
-```
-Önce `git status` ile `data/events.csv` ve `config/config.json` dosyalarının listede **olmadığını**
-kontrol edin (`.gitignore` bunları dışarıda tutuyor). Repo linkini README'deki `⟨repository link⟩`
-yerine yazın.
+## 5. GitHub ✅
+Repo: <https://github.com/applejackdotcom/grafana-digital-day> (public, commit'ler sadece senin adına). README'deki link de eklendi.
+Tuna'nın da katkıcı olarak görünmesini isterseniz: repo → Settings → Collaborators → Tuna'yı ekleyin.
 
 ## 6. Demo videosu ⭐ (1-2 dk) + YouTube bonus (+1)
 Önerilen akış (QuickTime → New Screen Recording):

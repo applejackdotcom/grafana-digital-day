@@ -125,7 +125,7 @@ python3 -m unittest discover tests_py
 | Test (1) | 30 Jest + 9 Python unit tests, Playwright e2e specs | see above |
 | Good code (1-3) | TypeScript strict, lint clean, no runtime dependencies in Python, pure tested functions | |
 | Documentation (1) | This README | |
-| GitHub (1) | ⟨repository link⟩ | |
+| GitHub (1) | <https://github.com/applejackdotcom/grafana-digital-day> | |
 | YouTube (1) | ⟨demo video link⟩ | |
 
 ## Screenshots
